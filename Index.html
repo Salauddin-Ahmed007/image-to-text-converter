@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to Text Converter - Optical Character Recognition (OCR)</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS File -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Tesseract.js v5 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+    <!-- Main Application Wrapper -->
+    <div class="app-container">
+        
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-file-image"></i>
+                <h2>Image to Text <span>Converter</span></h2>
+            </div>
+            <p>Extract text from images instantly using OCR technology</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Left Side: File Upload & Preview Section -->
+            <section class="upload-section">
+                <div class="drop-zone" id="dropZone">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <p class="drop-title">Drag & Drop Image Here</p>
+                    <span>or</span>
+                    <label for="imageInput" class="browse-btn">Browse File</label>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                </div>
+
+                <!-- Image Preview Area -->
+                <div class="preview-card hidden" id="previewContainer">
+                    <img id="imagePreview" src="" alt="Selected Image Preview">
+                    <button id="removeImgBtn" title="Remove Image"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- Convert Action Button -->
+                <button id="extractBtn" class="primary-btn" onclick="extractText()" disabled>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Extract Text
+                </button>
+            </section>
+
+            <!-- Right Side: Output & Status Section -->
+            <section class="output-section">
+                <div class="output-header">
+                    <h3>Extracted Text</h3>
+                    
+                    <!-- Action Buttons (Copy & Download) -->
+                    <div class="action-buttons">
+                        <button id="copyBtn" class="icon-btn" onclick="copyText()" title="Copy Text" disabled>
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button id="downloadBtn" class="icon-btn" onclick="downloadText()" title="Download TXT" disabled>
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progress Bar & Status Message -->
+                <div id="progressContainer" class="progress-box hidden">
+                    <div class="status-info">
+                        <span id="statusText">Initializing OCR Engine...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="progressBar" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Text Output Area -->
+                <div class="textarea-wrapper">
+                    <textarea id="outputText" placeholder="Your extracted text will appear here..." readonly></textarea>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- App Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Salauddin.dev. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+    <!-- Custom JavaScript File -->
+    <script src="first.js"></script>
+
+    <!-- Created By Salauddin Ahmed, Frontend Web Developer -->
+</body>
+</html>
