@@ -20,7 +20,7 @@ A clean, responsive, and super-fast web-based **Image to Text (OCR)** converter 
 ## 💼 Commercial License & Full Source Code
 If you want the complete source code with full commercial rights for client or personal projects:
 
-🛒 https://salauddintech.gumroad.com/l/image-to-text
+🛒 **Purchase Link:** [Buy Source Code on Gumroad](https://salauddintech.gumroad.com/l/image-to-text)
 
 ---
 © 2026 Salauddin. All rights reserved.
